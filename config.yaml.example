@@ -1,0 +1,65 @@
+# 药房错位视觉预警系统 - 配置文件示例
+# 复制此文件为 config.yaml 后根据实际环境修改
+
+# ========== 模型配置 ==========
+# YOLOv8 模型路径（支持绝对路径和相对路径）
+model_path: yolov8n.pt
+
+# 检测置信度阈值 (0.0-1.0)，低于此值的检测结果将被过滤
+confidence_threshold: 0.25
+
+# 货架位置容差 (0.0-1.0)，0 表示严格匹配，1 表示完全模糊
+position_tolerance: 0.1
+
+# ========== 数据路径配置 ==========
+# 告警数据库路径
+alert_db_path: data/alerts.db
+
+# 药品数据目录
+drug_data_dir: data/drugs
+
+# 货架布局目录
+shelf_layout_dir: data/shelf_layouts
+
+# 示例图片目录
+sample_images_dir: data/sample_images
+
+# ========== 实时检测配置 ==========
+# 摄像头检测间隔（秒）
+camera_interval: 2.0
+
+# 默认摄像头 ID
+camera_id: 0
+
+# 实时检测最大帧数（None 表示无限）
+max_frames: null
+
+# ========== 告警配置 ==========
+# 告警严重等级阈值（INFO/WARNING/CRITICAL），只通知此等级及以上的告警
+alert_severity_threshold: INFO
+
+# 是否启用通知
+notification_enabled: false
+
+# ========== 邮件通知配置 ==========
+email_notification:
+  enabled: false
+  smtp_host: smtp.example.com
+  smtp_port: 587
+  smtp_user: your_username
+  smtp_password: your_password
+  from_addr: noreply@example.com
+  to_addrs:
+    - admin@example.com
+
+# ========== 钉钉通知配置 ==========
+dingtalk_notification:
+  enabled: false
+  webhook_url: https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN
+
+# ========== 日志配置 ==========
+# 日志级别: DEBUG/INFO/WARNING/ERROR
+log_level: INFO
+
+# 日志文件路径
+log_file: logs/app.log

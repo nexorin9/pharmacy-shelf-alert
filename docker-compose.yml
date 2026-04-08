@@ -1,0 +1,65 @@
+# Pharmacy-Shelf-Alert Docker Compose
+# Containerized deployment with persistent data volume
+
+services:
+  # Main application service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharmacy-shelf-alert
+    ports:
+      - "8501:8501"  # Streamlit web interface
+    volumes:
+      # Persist database and data files
+      - pharmacy-data:/app/data
+      # Persist logs
+      - ./logs:/app/logs
+      # Mount config file if exists (create from example if needed)
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # GPU-accelerated application service (requires NVIDIA Docker)
+  app-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharmacy-shelf-alert-gpu
+    ports:
+      - "8502:8501"  # Different port for GPU instance
+    volumes:
+      - pharmacy-data:/app/data
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - CUDA_VISIBLE_DEVICES=0
+      - PYTHONUNBUFFERED=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    profiles:
+      - gpu  # Only started with: docker-compose --profile gpu up
+
+volumes:
+  # Persistent volume for application data
+  pharmacy-data:
+    driver: local

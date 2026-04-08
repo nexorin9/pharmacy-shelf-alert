@@ -1,0 +1,71 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.snb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp files
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+
+# Data (keep structure but docker-compose mounts volume)
+# data/
+# logs/
+
+# Model files (large, downloaded at runtime)
+# yolov8n.pt
+
+# Round metadata (not needed in container)
+score.json
+*.md
+!README.md
+
+# Test files
+tests/
+*.test.py
+*.spec.py
+
+# Scripts (except init_project.py for first-run setup)
+scripts/
+*.sh
+*.bat
+
+# Development files
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
